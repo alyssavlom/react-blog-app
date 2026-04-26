@@ -1,15 +1,22 @@
 import { useState } from "react"; // React Hook for managing component state
+import { useUsername } from "./auth/AuthContext";
 
 function CommentForm({ addComment }) { // addComment is a function passed via props
   const [name, setName] = useState(""); // State for name input
   const [comment, setComment] = useState(""); // State for comment textarea
+  const username = useUsername();
 
   const handleSubmit = (e) => {
     e.preventDefault(); // Prevent default form submission
-    if (!name || !comment) return; // Simple validation
-    addComment({ name, comment }); // Pass comment object to parent function
-    setName(""); // Reset input
-    setComment(""); // Reset textarea
+
+    if (username) {
+      if (!name || !comment) return; // Simple validation
+      addComment({ name, comment }); // Pass comment object to parent function
+      setName(""); // Reset input
+      setComment(""); // Reset textarea
+    } else {
+      alert("Sorry, comments are disabled for guests. Login to comment!");
+    }
   };
 
   return (

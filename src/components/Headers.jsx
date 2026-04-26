@@ -1,7 +1,7 @@
 function Header() {
   return (
     <header className="header">
-      <h1>Alyssa Lom's Adventures!</h1>
+      <h1>The Daily Scroll</h1>
     </header>
   )
 }

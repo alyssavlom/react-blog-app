@@ -90,7 +90,11 @@ function IndividualPostPage() {
       )}
 
       {/* Comment form */}
-      <CommentForm addComment={addComment} />
+      {user ? (
+    <CommentForm addComment={addComment} />
+  ) : (
+    <p>Please log in to leave a comment.</p>
+  )}
 
       {/* Display comments */}
       <CommentsList comments={comments} />
